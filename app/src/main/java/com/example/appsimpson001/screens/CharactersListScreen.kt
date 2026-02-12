@@ -1,5 +1,6 @@
 package com.example.appsimpson001.screens
 
+import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -65,7 +66,7 @@ fun CharactersScreen(vm: SimpsonsViewModel) {
             contentPadding = PaddingValues(12.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            items(state.data, key = { it.id }) { character ->
+            items(state.data, key = { it._id }) { character ->
                 CharacterCard(character)
             }
         }
@@ -80,7 +81,7 @@ private fun buildImageUrl(portraitPath: String?): String? {
         portraitPath
     } else {
         // CDN oficial de la API
-        "https://cdn.thesimpsonsapi.com/500$portraitPath"
+        "https://peticiones.online/api/$portraitPath"
     }
 }
 
@@ -133,9 +134,29 @@ private fun CharacterCard(c: CharacterDto) {
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    text = c.occupation ?: "—",
+                    text = c.description ?: "—",
                     style = MaterialTheme.typography.bodyMedium
                 )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = c.price ?: "—",
+                    style = MaterialTheme.typography.bodyMedium
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = c.category ?: "—",
+                    style = MaterialTheme.typography.bodyMedium
+                )
+                Spacer(Modifier.height(4.dp))
+                Image(
+                    painter = painter,
+                    contentDescription = c.portraitPath,
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Crop
+                )
+
+                Log.d("CharacterCard", "Imagen URL: $imageUrl")
+
             }
         }
     }

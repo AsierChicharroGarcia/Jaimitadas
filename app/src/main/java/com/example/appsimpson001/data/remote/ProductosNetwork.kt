@@ -5,17 +5,17 @@ import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
 
-object SimpsonsNetwork {
+object ProductosNetwork {
 
-    private const val BASE_URL = "https://thesimpsonsapi.com/api/"
+    private const val BASE_URL = "https://peticiones.online/api/"
 
     private val moshi: Moshi = Moshi.Builder()
-        .add(KotlinJsonAdapterFactory())
+        .addLast(KotlinJsonAdapterFactory())
         .build()
 
-    val api: SimpsonsApi = Retrofit.Builder()
+    val api: ProductosApi = Retrofit.Builder()
         .baseUrl(BASE_URL)
         .addConverterFactory(MoshiConverterFactory.create(moshi))
         .build()
-        .create(SimpsonsApi::class.java)
+        .create(ProductosApi::class.java)
 }

@@ -6,13 +6,13 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.appsimpson001.data.model.CharacterDto
-import com.example.appsimpson001.data.remote.SimpsonsNetwork
+import com.example.appsimpson001.data.remote.ProductosNetwork
 import com.example.appsimpson001.data.repository.SimpsonsRepository
 import kotlinx.coroutines.launch
 
 class SimpsonsViewModel : ViewModel() {
 
-    private val repository = SimpsonsRepository(SimpsonsNetwork.api)
+    private val repository = SimpsonsRepository(ProductosNetwork.api)
 
     var state by mutableStateOf<UiState<List<CharacterDto>>>(UiState.Loading)
         private set
